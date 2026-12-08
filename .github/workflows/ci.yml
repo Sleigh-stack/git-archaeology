@@ -26,3 +26,26 @@ jobs:
         run: python -m pytest
       - name: Analyse this repository's own history
         run: python -m gitarch summary
+      - name: Diagnose a parse failure
+        if: failure()
+        run: |
+          python - <<'PY'
+          import subprocess, tempfile, pathlib
+          from gitarch.git import run_git, parse_log, LOG_FORMAT
+
+          repo = pathlib.Path(tempfile.mkdtemp()) / "r"
+          repo.mkdir()
+          def g(*a):
+              subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True)
+          g("init", "-q", "-b", "main")
+          g("config", "user.name", "D")
+          g("config", "user.email", "d@e.com")
+          (repo / "a.py").write_text("x\n")
+          g("add", ".")
+          g("commit", "-q", "-m", "one")
+
+          out = run_git(repo, ["--no-pager", "log", f"--format={LOG_FORMAT}", "--date=iso-strict", "--numstat"])
+          print("RAW:", repr(out))
+          print("PARSED:", len(parse_log(out)))
+          print("VERSION:", __import__("sys").version)
+          PY

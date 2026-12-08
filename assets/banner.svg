@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="git-archaeology">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="100%" stop-color="#151a21"/>
+    </linearGradient>
+    <linearGradient id="strata" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0a458" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#c96f3c" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" fill="url(#bg)"/>
+  <g stroke="url(#strata)" stroke-width="2" fill="none">
+    <path d="M0 196 Q 300 176 600 190 T 1200 178"/>
+    <path d="M0 172 Q 280 150 600 168 T 1200 156" opacity="0.7"/>
+    <path d="M0 148 Q 260 126 600 144 T 1200 132" opacity="0.45"/>
+    <path d="M0 124 Q 240 104 600 120 T 1200 108" opacity="0.28"/>
+    <path d="M0 100 Q 220 84 600 98 T 1200 86" opacity="0.16"/>
+  </g>
+  <g fill="#e0a458" opacity="0.9">
+    <circle cx="228" cy="163" r="3"/>
+    <circle cx="612" cy="167" r="3"/>
+    <circle cx="948" cy="156" r="3"/>
+  </g>
+  <text x="72" y="86" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace" font-size="42" font-weight="600" fill="#f2f5f7">git-archaeology</text>
+  <text x="74" y="122" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" fill="#9aa7b4">Read a repository's history and report how it actually changes</text>
+  <text x="74" y="150" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6f7d8c">hotspots · bus factor · cadence · ownership</text>
+</svg>

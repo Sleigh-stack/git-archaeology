@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Sleigh-stack/git-archaeology/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/git-archaeology/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-26%20passing-2dd4bf)](tests)
-[![Python](https://img.shields.io/badge/python-3.9%2B-4f8ef7)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.10%2B-4f8ef7)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-none-e0a458)](#design-notes)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 
@@ -28,7 +28,7 @@ Repository summary
   commits        41
   authors        1
   files touched  32
-  span           2026-09-15 → 2026-12-02 (78 days)
+  span           2026-09-15 -> 2026-12-02 (78 days)
   lines added    2463
   lines deleted  666
 
@@ -59,7 +59,7 @@ Analytics that cannot be reproduced are anecdotes, so each number has one defini
 pip install git+https://github.com/Sleigh-stack/git-archaeology.git
 ```
 
-Python 3.9 or newer. The only requirement is `git` on your `PATH`.
+Python 3.10 or newer. The only requirement is `git` on your `PATH`.
 
 ## Usage
 

@@ -7,7 +7,7 @@ name = "git-archaeology"
 version = "1.0.0"
 description = "Read a repository's history and report how it actually changes: hotspots, bus factor, cadence and ownership."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Vedant", email = "email2vedantk@gmail.com" }]
 keywords = ["git", "repository-analytics", "bus-factor", "code-review", "developer-tooling"]
@@ -18,7 +18,7 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.12",
   "Topic :: Software Development :: Version Control :: Git",
 ]

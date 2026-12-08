@@ -127,7 +127,8 @@ def load_history(
     if not is_repository(repo):
         raise GitError(f"not a git repository: {repo}")
 
-    args = ["log", f"--format={LOG_FORMAT}", "--date=iso-strict", "--numstat", "--no-color"]
+    # --no-pager is a git-wide flag, so it must precede the subcommand.
+    args = ["--no-pager", "log", f"--format={LOG_FORMAT}", "--date=iso-strict", "--numstat", "--no-color"]
     if not include_merges:
         args.append("--no-merges")
     if limit:

@@ -192,4 +192,4 @@ def describe_span(history: History) -> str:
     if not history:
         return "no commits"
     stamps: Sequence = sorted(commit.timestamp for commit in history.commits)
-    return f"{stamps[0].date().isoformat()} → {stamps[-1].date().isoformat()}"
+    return f"{stamps[0].date().isoformat()} -> {stamps[-1].date().isoformat()}"

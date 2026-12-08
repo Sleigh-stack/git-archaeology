@@ -35,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    _safe_stdout()
     repo = Path(args.repo)
 
     try:
@@ -70,6 +71,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     print("\n\n".join(blocks))
     return 0
+
+
+def _safe_stdout() -> None:
+    """Use UTF-8 when the console allows it.
+
+    Windows consoles default to a legacy code page (cp1252 on CI runners), where
+    printing a commit subject in another script raises UnicodeEncodeError. Paths
+    and subjects come from the repository, so the encoding has to cope.
+    """
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):  # pragma: no cover - non-reconfigurable stream
+        pass
 
 
 if __name__ == "__main__":  # pragma: no cover

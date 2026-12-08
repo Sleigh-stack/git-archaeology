@@ -105,5 +105,5 @@ def test_ownership_depth_groups_nested_paths() -> None:
 
 
 def test_describe_span(fixture_log: str) -> None:
-    assert metrics.describe_span(parse_log(fixture_log)) == "2026-03-02 → 2026-03-09"
+    assert metrics.describe_span(parse_log(fixture_log)) == "2026-03-02 -> 2026-03-09"
     assert metrics.describe_span(parse_log("")) == "no commits"

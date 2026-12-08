@@ -5,7 +5,7 @@
 <div align="center">
 
 [![CI](https://github.com/Sleigh-stack/git-archaeology/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/git-archaeology/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-26%20passing-2dd4bf)](tests)
+[![Tests](https://img.shields.io/badge/tests-27%20passing-2dd4bf)](tests)
 [![Python](https://img.shields.io/badge/python-3.10%2B-4f8ef7)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-none-e0a458)](#design-notes)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
@@ -107,7 +107,7 @@ flowchart LR
 ```
 
 The parser is a pure function over text, so it is tested with fixed fixtures rather than by building
-repositories. Only `git.py` touches the outside world, which is why 26 tests run in about four seconds.
+repositories. Only `git.py` touches the outside world, which is why 27 tests run in about four seconds.
 
 ## Tests
 
@@ -117,7 +117,7 @@ python -m pytest
 ```
 
 ```
-26 passed in 4.42s
+27 passed in 4.00s
 ```
 
 The suite covers the log parser (including malformed input and binary files), every metric against a

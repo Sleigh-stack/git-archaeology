@@ -25,6 +25,20 @@ def test_parses_commit_header_and_numstat(fixture_log: str) -> None:
     assert first.timestamp == datetime(2026, 3, 2, 9, 15, tzinfo=timezone(timedelta(hours=5, minutes=30)))
 
 
+def test_parses_a_zulu_timestamp() -> None:
+    # git writes %aI with a trailing Z for commits made in UTC, and Python 3.10
+    # cannot parse that form natively. Dropping the record would make a
+    # UTC-authored repository look empty.
+    raw = (
+        "\x01abc123\x02Dev\x02dev@example.com\x022026-12-08T09:38:31Z\x02Work\n"
+        "5\t1\tsrc/a.py\n"
+    )
+    history = parse_log(raw)
+
+    assert len(history) == 1
+    assert history.commits[0].timestamp == datetime(2026, 12, 8, 9, 38, 31, tzinfo=timezone.utc)
+
+
 def test_binary_files_report_zero_line_counts(fixture_log: str) -> None:
     history = parse_log(fixture_log)
     binary = [f for f in history.commits[1].files if f.binary]

@@ -74,7 +74,7 @@ def parse_log(output: str) -> History:
 
         commit_hash, author, email, stamp, subject = fields[:5]
         try:
-            timestamp = datetime.fromisoformat(stamp.strip())
+            timestamp = _parse_stamp(stamp)
         except ValueError:
             continue
 
@@ -89,6 +89,20 @@ def parse_log(output: str) -> History:
             )
         )
     return history
+
+
+def _parse_stamp(stamp: str) -> datetime:
+    """Parse git's strict ISO-8601 date, including the ``Z`` form.
+
+    ``%aI`` emits ``2026-12-08T09:38:31Z`` for commits made in UTC, and
+    ``datetime.fromisoformat`` only accepts ``Z`` from Python 3.11. Dropping
+    those records would make every UTC-authored repository look empty, so the
+    suffix is normalised instead of skipped.
+    """
+    text = stamp.strip()
+    if text[-1:] in ("Z", "z"):
+        text = text[:-1] + "+00:00"
+    return datetime.fromisoformat(text)
 
 
 def _parse_numstat(body: str) -> List[FileChange]:
